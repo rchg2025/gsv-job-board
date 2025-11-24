@@ -1,0 +1,399 @@
+/*
+ * GSV Job Board Frontend Styles v4.3.0
+ * Final, consolidated version with comprehensive responsive fixes.
+ */
+:root {
+    --primary-color: #0056b3;
+    --secondary-color: #007bff;
+    --light-gray-color: #f8f9fa;
+    --border-color: #e9ecef;
+    --text-color: #333;
+    --text-light-color: #6c757d;
+    --white-color: #fff;
+    --hot-color: #dc3545;
+    --salary-color: #ff8a00;
+    --expired-color: #6c757d;
+    --call-color: #28a745;
+    --call-hover-color: #218838;
+    --box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* ==========================================================================
+   1. General Styles
+   ========================================================================== */
+.gsv-job-board-wrapper { 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+    max-width: 1140px; 
+    margin: 20px auto; 
+    padding: 0 15px; 
+}
+
+.gsv-button { 
+    background-color: var(--primary-color); 
+    color: var(--white-color); 
+    border: none; 
+    padding: 12px 20px; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-size: 16px; 
+    font-weight: 500; 
+    transition: background-color 0.3s ease; 
+    text-decoration: none; 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 8px; 
+    justify-content: center; 
+	margin: 0px;
+}
+.gsv-button:hover { 
+    background-color: var(--secondary-color); 
+    color: var(--white-color); 
+}
+
+/* ==========================================================================
+   2. Job Listings Page (Shortcode)
+   ========================================================================== */
+
+/* --- Search Form --- */
+.gsv-search-form { 
+    background: var(--white-color); 
+    padding: 15px; 
+    border-radius: 8px; 
+    margin-bottom: 30px; 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    border: 1px solid var(--border-color); 
+    box-shadow: var(--box-shadow); 
+}
+.gsv-search-form .search-item { flex-grow: 1; }
+.gsv-search-form .button-item { flex-shrink: 0; }
+.gsv-search-form input[type="text"] { 
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid var(--border-color); 
+    border-radius: 6px; 
+    font-size: 16px; 
+}
+
+/* --- Listings Container & Job Cards (2 Column Layout) --- */
+#gsv-job-listings-container { position: relative; min-height: 200px; }
+.gsv-job-listings { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px; 
+}
+.gsv-loading-text, .gsv-no-jobs-found { 
+    text-align: center; 
+    color: #777; 
+    font-size: 18px; 
+    padding: 40px 0; 
+    grid-column: 1 / -1; 
+}
+.gsv-job-card { 
+    background: var(--white-color); 
+    border: 1px solid var(--border-color); 
+    border-radius: 12px; 
+    padding: 25px; 
+    transition: all 0.3s ease; 
+    display: flex; 
+    flex-direction: column; 
+}
+.gsv-job-card:hover { 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+    transform: translateY(-5px); 
+    border-color: var(--primary-color); 
+}
+.gsv-job-card.is-featured { border-left: 4px solid var(--hot-color); }
+.job-card-header .job-title { margin: 0 0 5px; font-size: 1.2rem; font-weight: 600; }
+.job-card-header .job-title a { color: var(--text-color); text-decoration: none; }
+.job-card-header .job-title .featured-tag { 
+    background-color: var(--hot-color); 
+    color: white; font-size: 0.7rem; 
+    padding: 2px 6px; 
+    border-radius: 4px; 
+    margin-right: 8px; 
+    vertical-align: middle; 
+}
+.job-card-header .job-salary { color: var(--salary-color); font-weight: 600; font-size: 1.1rem; margin: 0; }
+.job-card-meta { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 15px 0; color: var(--text-light-color); }
+.job-card-meta .meta-item, 
+.job-card-footer-info .company-name, 
+.job-card-footer-info .post-date, 
+.job-card-footer-info .deadline { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    font-size: 0.9rem; 
+}
+.job-card-meta svg, .job-card-footer-info svg { width: 16px; height: 16px; stroke-width: 2; }
+.job-card-footer-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+    color: var(--text-light-color);
+}
+.job-card-footer-info .deadline-expired { color: var(--expired-color); font-style: italic; }
+.job-card-actions { padding-top: 20px; }
+.job-card-actions .gsv-button { padding: 8px 20px; font-size: 0.9rem; }
+
+/* --- Pagination --- */
+.gsv-pagination { margin-top: 40px; text-align: center; }
+.gsv-pagination .page-numbers { 
+    display: inline-block; 
+    padding: 10px 16px; 
+    margin: 0 5px; 
+    border: 1px solid var(--border-color); 
+    border-radius: 6px; 
+    text-decoration: none; 
+    color: var(--primary-color); 
+    font-weight: 500; 
+    transition: all 0.3s ease; 
+}
+.gsv-pagination .page-numbers:hover { 
+    background-color: var(--light-gray-color); 
+    border-color: var(--primary-color); 
+}
+.gsv-pagination .page-numbers.current { 
+    background-color: var(--primary-color); 
+    color: var(--white-color); 
+    border-color: var(--primary-color); 
+    cursor: default; 
+}
+
+/* ==========================================================================
+   3. Single Job Page
+   ========================================================================== */
+.gsv-single-job-page { max-width: 1140px; margin: 30px auto; padding: 0 15px; }
+
+/* --- Header --- */
+.gsv-job-header-v2 { 
+    background-color: var(--white-color); 
+    padding: 30px; 
+    border-radius: 12px; 
+    border: 1px solid var(--border-color); 
+    margin-bottom: 30px; 
+    box-shadow: var(--box-shadow); 
+}
+.gsv-job-header-v2 .entry-title { font-size: 2.5rem; margin: 0 0 15px; }
+.gsv-job-header-v2 .salary-apply-wrapper { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    flex-wrap: wrap; 
+    gap: 15px; 
+    margin-bottom: 20px;
+}
+.gsv-job-header-v2 .header-salary { color: var(--salary-color); font-size: 1.8rem; font-weight: 600; }
+.gsv-job-header-v2 .apply-actions { display: flex; flex-wrap: wrap; gap: 15px; }
+.gsv-job-header-v2 .call-now-btn { background-color: var(--call-color); }
+.gsv-job-header-v2 .call-now-btn:hover { background-color: var(--call-hover-color); }
+.gsv-job-header-v2 .entry-meta-header-v2 { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 20px; 
+    color: var(--text-light-color); 
+    padding-top: 20px; 
+    border-top: 1px solid var(--border-color); 
+}
+.gsv-job-header-v2 .entry-meta-header-v2 span { display: flex; align-items: center; gap: 8px; }
+.gsv-job-header-v2 .entry-meta-header-v2 svg { stroke: var(--text-light-color); }
+
+/* --- Main Content Layout --- */
+.gsv-top-info-wrapper { display: flex; flex-wrap: wrap; gap: 30px; margin-bottom: 30px; }
+.gsv-top-info-main { flex: 1; min-width: 0; flex-basis: calc(66.66% - 15px); }
+.gsv-top-info-sidebar { flex: 1; min-width: 0; flex-basis: calc(33.33% - 15px); }
+.gsv-job-section { 
+    background: var(--white-color); 
+    border: 1px solid var(--border-color); 
+    border-radius: 12px; 
+    padding: 25px; 
+    box-shadow: var(--box-shadow); 
+    margin-bottom: 30px;
+}
+.gsv-job-section h3.gsv-section-title { 
+    font-size: 1.5rem; 
+    color: var(--primary-color); 
+    margin: 0 0 20px; 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    padding-bottom: 15px; 
+    border-bottom: 1px solid var(--border-color); 
+}
+.gsv-section-title svg { stroke: var(--primary-color); width: 22px; height: 22px; }
+.gsv-section-content { line-height: 1.8; }
+.gsv-job-info-grid-v2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gsv-job-info-grid-v2 .info-item strong { color: var(--text-light-color); font-size: 0.9rem; }
+.gsv-job-info-grid-v2 .info-item span { font-weight: 600; font-size: 1rem; }
+.gsv-map-container { border-radius: 8px; overflow: hidden; margin-top: 20px; }
+.gsv-map-container iframe { width: 100%; height: 250px; border: 0; }
+
+/* --- Sidebar --- */
+.company-info-widget { text-align: center; }
+.company-info-widget .company-logo { 
+    margin: 0 auto 15px; 
+    width: 80px; height: 80px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    background-color: var(--light-gray-color); 
+    overflow: hidden; 
+    border: 1px solid var(--border-color); 
+}
+.company-info-widget .company-logo img { width: 100%; height: 100%; object-fit: cover; }
+.company-info-widget .company-logo span { font-size: 2.5rem; font-weight: 600; color: var(--primary-color); }
+.company-info-widget .company-name { font-size: 1.3rem; margin: 0 0 8px; }
+.company-info-widget .company-address { font-size: 0.9rem; color: var(--text-light-color); margin: 0; }
+
+/* --- Related Jobs --- */
+.related-jobs-widget .gsv-job-listings { margin-top: 20px; grid-template-columns: 1fr; }
+
+/* ==========================================================================
+   4. Popups (Submit Form & Application)
+   ========================================================================== */
+.gsv-popup-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none; /* Hidden by default */
+    z-index: 1001;
+    overflow-y: auto;
+}
+.gsv-popup-box {
+    background-color: var(--white-color);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 550px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.gsv-popup-close {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+}
+.gsv-popup-box h2 {
+    margin-top: 0; margin-bottom: 5px;
+    font-size: 1.6rem;
+    color: var(--primary-color);
+}
+.gsv-popup-box p {
+    margin: 0 0 25px;
+    color: var(--text-light-color);
+    font-size: 1.1rem;
+}
+#gsv-application-form .form-row { margin-bottom: 20px; }
+#gsv-application-form label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+#gsv-application-form .required { color: var(--hot-color); }
+#gsv-application-form input[type="text"],
+#gsv-application-form input[type="email"],
+#gsv-application-form input[type="tel"],
+#gsv-application-form input[type="url"],
+#gsv-application-form input[type="file"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+#gsv-application-form input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+    outline: none;
+}
+#gsv-application-form .gsv-form-messages {
+    margin: 15px 0;
+    padding: 15px;
+    border-radius: 6px;
+    display: none;
+}
+#gsv-application-form .gsv-form-messages:not(:empty) { display: block; }
+#gsv-application-form .gsv-success { color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb; }
+#gsv-application-form .gsv-error { color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; }
+
+#gsv-application-form .spinner {
+    display: inline-block;
+    width: 20px; height: 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+    display: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#gsv-application-form .gsv-button,
+#gsv-success-popup .gsv-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   5. Responsive Styles (Improved)
+   ========================================================================== */
+
+/* --- Tablet & Mobile --- */
+@media (max-width: 1024px) {
+    .gsv-top-info-wrapper {
+        flex-direction: column; /* Stack main content and sidebar */
+    }
+    .gsv-top-info-main, .gsv-top-info-sidebar {
+        flex-basis: 100%; /* Switch to full width */
+    }
+    .gsv-job-info-grid-v2 {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for info grid on tablet */
+    }
+}
+
+@media (max-width: 767px) {
+    .gsv-job-listings { 
+        grid-template-columns: 1fr; /* 1 column for job list on mobile */
+    }
+    .gsv-job-info-grid-v2 { 
+        grid-template-columns: 1fr; /* 1 column for info grid on mobile */
+    }
+    .gsv-job-header-v2 .entry-title,
+    .gsv-single-job-page .entry-title { 
+        font-size: 1.8rem; 
+    }
+    .gsv-job-header-v2, .gsv-job-section { 
+        padding: 20px; 
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+    .gsv-single-job-page {
+        padding: 0;
+    }
+    .gsv-search-form { 
+        flex-direction: column; 
+    }
+    .gsv-search-form .gsv-button { 
+        width: 100%; 
+    }
+}
+
+/* ==========================================================================
+   Admin Dashboard Styles
+   ========================================================================== */

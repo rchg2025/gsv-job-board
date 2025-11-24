@@ -1,0 +1,124 @@
+/*
+ * GSV Job Board Admin Styles v2.1.0
+ * Styles for the statistics dashboard, import/export tools, and other admin pages.
+ */
+
+/* ==========================================================================
+   1. Dashboard / Statistics Page
+   ========================================================================== */
+.gsv-dashboard-wrap h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+/* --- Stat Boxes --- */
+.gsv-stat-boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.stat-box {
+    background-color: #fff;
+    padding: 20px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.stat-box .stat-icon .dashicons {
+    font-size: 36px;
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    text-align: center;
+    color: #0073aa;
+}
+.stat-box .stat-content h3 {
+    margin: 0 0 5px;
+    font-size: 14px;
+    color: #555;
+}
+.stat-box .stat-content p {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1;
+    color: #333;
+}
+
+/* --- Charts --- */
+.gsv-charts-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+.chart-box {
+    background-color: #fff;
+    padding: 20px;
+    border: 1px solid #e5e5e5;
+}
+.chart-box h2 {
+    margin-top: 0;
+    font-size: 1.2em;
+}
+.chart-container {
+    position: relative;
+    height: 300px;
+}
+.no-chart-data {
+    text-align: center;
+    padding: 50px 20px;
+    color: #777;
+}
+
+/* --- Taxonomy Lists --- */
+.gsv-dashboard-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.dashboard-column h2 {
+    font-size: 1.2em;
+}
+
+/* ==========================================================================
+   2. Import / Export Tools Page
+   ========================================================================== */
+.gsv-tools-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.gsv-tools-column .postbox {
+    margin-bottom: 0;
+}
+.gsv-tools-column .inside {
+    padding: 20px;
+}
+.gsv-tools-column p.submit {
+    margin-top: 20px;
+    padding: 0;
+}
+
+/* ==========================================================================
+   3. Responsive Styles
+   ========================================================================== */
+@media screen and (max-width: 1200px) {
+    .gsv-charts-container, .gsv-dashboard-columns {
+        grid-template-columns: 1fr;
+    }
+}
+@media screen and (max-width: 900px) {
+    .gsv-tools-page {
+        grid-template-columns: 1fr;
+    }
+}
+@media screen and (max-width: 782px) {
+    .gsv-stat-boxes {
+        grid-template-columns: 1fr;
+    }
+}
+
